@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>جزيرة الصغار</title>
+<style>
+@font-face{font-family:'CairoAr';src:url('14-font1.woff2') format('woff2');font-weight:200 900;font-style:normal;}
+@font-face{font-family:'CairoAr';src:url('15-font2.woff2') format('woff2');font-weight:200 900;font-style:normal;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;}
+@font-face{font-family:'BalooAr';src:url('16-font3.woff2') format('woff2');font-weight:400 800;font-style:normal;}
+@font-face{font-family:'BalooAr';src:url('17-font4.woff2') format('woff2');font-weight:400 800;font-style:normal;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122;}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:1080px;height:1920px;overflow:hidden;}
+body{font-family:'CairoAr',sans-serif;background:#FFF7EE;color:#3B2A20;position:relative;-webkit-font-smoothing:antialiased;}
+.sheet{position:relative;width:1080px;height:1920px;overflow:hidden;background:#FFF7EE;}
+.shift{position:absolute;left:0;width:1080px;}
+.wrap{position:relative;padding:0 44px 280px;}
+
+header{position:relative;margin:0 -44px;padding:26px 44px 2px;text-align:center;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;}
+.b1{width:460px;height:460px;background:#FFE9C9;opacity:.7;top:-250px;right:-140px;}
+.b2{width:300px;height:300px;background:#DFF3EC;opacity:.65;top:-110px;left:-150px;}
+.logo{position:relative;width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:#fff;
+  box-shadow:0 10px 22px rgba(176,124,72,.18);display:flex;align-items:center;justify-content:center;}
+h1{position:relative;font-family:'BalooAr',sans-serif;font-weight:800;font-size:70px;line-height:1.06;letter-spacing:-.5px;}
+.tag{position:relative;margin:8px auto 0;max-width:920px;font-size:26px;line-height:1.4;font-weight:600;color:#7C6553;}
+
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;}
+.sechead h2{font-family:'BalooAr',sans-serif;font-size:42px;font-weight:700;line-height:1.1;}
+.sechead h2 span{display:block;width:64px;height:6px;border-radius:99px;background:#F2705A;margin-top:8px;}
+.sechead .meta{font-size:23px;font-weight:600;color:#A3907F;padding-bottom:8px;}
+
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:10px 0 0;}
+.cat.s2{grid-column:span 2;}
+.cat.s3{grid-column:span 3;}
+.cat{background:#fff;border:1px solid #F6E8D7;border-radius:24px;padding:14px 10px 13px;text-align:center;
+  box-shadow:0 10px 22px rgba(158,110,64,.09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;}
+.cat .ic{width:60px;height:60px;border-radius:19px;display:flex;align-items:center;justify-content:center;flex:none;}
+.cat .nm{font-size:21px;font-weight:700;line-height:1.3;color:#4A382C;text-wrap:balance;}
+.cat.tight .nm{font-size:18px;line-height:1.32;}
+
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:10px;}
+.card{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid #F6E8D7;border-radius:30px;
+  padding:16px;box-shadow:0 14px 32px rgba(158,110,64,.10);}
+.art{width:300px;height:192px;border-radius:20px;overflow:hidden;flex:none;}
+.art svg{width:100%;height:100%;display:block;}
+.shots{position:relative;width:300px;height:192px;background:linear-gradient(135deg,#FFE9DA,#FFD8C6);}
+.shots img{position:absolute;display:block;border-radius:4px;background:#fff;box-shadow:0 10px 20px rgba(140,90,50,.22);}
+.shots .inner{width:104px;left:34px;top:26px;transform:rotate(-4deg);}
+.shots .cover{width:112px;right:34px;top:12px;transform:rotate(5deg);}
+.shots .coverbig{width:124px;left:88px;top:8px;transform:rotate(3deg);}
+.shots .pagebig{width:128px;left:86px;top:8px;transform:rotate(2deg);}
+.shots .pg1{width:84px;left:6px;top:34px;transform:rotate(-6deg);}
+.shots .pg2{width:84px;left:92px;top:40px;transform:rotate(3deg);}
+.shots .cv{width:104px;left:186px;top:10px;transform:rotate(6deg);z-index:3;}
+.body{flex:1;min-width:0;}
+.cat-tag{display:inline-block;font-size:18px;font-weight:700;padding:2px 12px;border-radius:999px;line-height:1.5;}
+.body h3{font-family:'BalooAr',sans-serif;font-size:33px;font-weight:700;line-height:1.2;color:#33241B;margin-top:5px;}
+.body p{margin-top:5px;font-size:23px;line-height:1.32;font-weight:500;color:#71604F;}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+.price{font-family:'BalooAr',sans-serif;font-size:34px;font-weight:700;color:#E2543B;line-height:1;}
+.price small{font-family:'CairoAr',sans-serif;font-size:22px;font-weight:600;color:#9B8877;margin-inline-start:6px;}
+.btn{background:#17A08A;color:#fff;border-radius:999px;padding:8px 26px;font-size:24px;font-weight:700;}
+
+.bar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:34px 34px 0 0;
+  padding:22px 44px 26px;box-shadow:0 -14px 40px rgba(158,110,64,.14);border-top:1px solid #F6E8D7;}
+.wa{display:flex;align-items:center;justify-content:center;gap:16px;height:112px;border-radius:999px;
+  background:#25D366;color:#fff;font-family:'BalooAr',sans-serif;font-size:44px;font-weight:700;
+  box-shadow:0 12px 26px rgba(37,211,102,.30);}
+.note{margin-top:12px;text-align:center;font-size:23px;font-weight:600;color:#8B7868;}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px;}
+.mcard{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #F6E8D7;border-radius:24px;padding:12px;box-shadow:0 10px 24px rgba(158,110,64,.09);}
+.mart{width:104px;height:104px;border-radius:18px;flex:none;display:flex;align-items:center;justify-content:center;}
+.mbody{flex:1;min-width:0;}
+.mbody h4{font-family:'BalooAr',sans-serif;font-size:26px;font-weight:700;color:#33241B;line-height:1.2;}
+.mrow{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.mbtn{background:#17A08A;color:#fff;border-radius:999px;padding:6px 20px;font-size:22px;font-weight:700;}
+</style>
+
+<style>
+/* one tall page instead of the single 1080x1920 screen used for the PNG */
+.sheet{height:2325px!important}
+.bar{position:fixed!important;z-index:9}
+</style>
+</head>
+<body>
+<div class="sheet"><div class="shift" style="top:0px">
+<div class="wrap">
+
+  <header>
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="logo">
+      <svg width="80" height="80" viewBox="0 0 104 104">
+        <circle cx="52" cy="52" r="50" fill="#FFF3DF"/>
+        <circle cx="34" cy="30" r="9" fill="#FFC24B"/>
+        <ellipse cx="52" cy="76" rx="34" ry="12" fill="#A8E4D4"/>
+        <path d="M28 74c6-6 16-8 24-8s18 2 24 8c-6 5-16 7-24 7s-18-2-24-7z" fill="#F3D9A6"/>
+        <path d="M54 70c0-14 0-24-2-34" stroke="#8A5A33" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M52 36c-10-8-20-8-27-3 9 1 15 4 20 9" fill="#2F9E76"/>
+        <path d="M52 36c9-9 20-9 27-4-9 1-16 4-21 10" fill="#3CB08A"/>
+        <path d="M52 34c-4-9-2-16 4-21-1 8 0 14 3 20" fill="#2F9E76"/>
+      </svg>
+    </div>
+    <h1>جزيرة الصغار</h1>
+    <p class="tag">كتب وألعاب تعليمية للأطفال، نزّلها واطبعها في البيت</p>
+  </header>
+
+  <div class="sechead" style="margin-top:12px">
+    <h2>الأقسام<span></span></h2>
+    <div class="meta">5 أقسام</div>
+  </div>
+
+  <div class="cats">
+    <div class="cat s2">
+      <div class="ic" style="background:#FFE7DD">
+        <svg width="40" height="40" viewBox="0 0 46 46" fill="none" stroke="#E2543B" stroke-width="3.2" stroke-linecap="round">
+          <circle cx="20" cy="20" r="11.5"/>
+          <path d="M28.6 28.6L39 39"/>
+        </svg>
+      </div>
+      <div class="nm">المحقق الصغير</div>
+    </div>
+    <div class="cat s2">
+      <div class="ic" style="background:#FFF1D2">
+        <svg width="40" height="40" viewBox="0 0 46 46">
+          <g transform="rotate(-32 23 23)" fill="none" stroke="#D99216" stroke-width="2.6" stroke-linejoin="round">
+            <path d="M9 17.5h20v11H9z" fill="#FFD37A"/>
+            <path d="M29 17.5L39 23l-10 5.5z" fill="#F2A83C"/>
+            <path d="M13 17.5v11" stroke="#D99216"/>
+          </g>
+        </svg>
+      </div>
+      <div class="nm">كراسة تلوين بحكاية وصورة طفلك</div>
+    </div>
+    <div class="cat s2 tight">
+      <div class="ic" style="background:#EAE5FB">
+        <svg width="40" height="40" viewBox="0 0 46 46">
+          <circle cx="15" cy="13" r="6.2" fill="#8A79E6"/>
+          <path d="M15 21.5c-5.6 0-9.2 3.7-9.2 8.2V39h18.4v-9.3c0-4.5-3.6-8.2-9.2-8.2z" fill="#8A79E6"/>
+          <path d="M34 7.5l2.7 5.4 6 .9-4.4 4.2 1.1 5.9-5.4-3-5.3 3 1-5.9-4.3-4.2 6-.9z" fill="#F2A83C"/>
+        </svg>
+      </div>
+      <div class="nm">كراسة تلوين بحكاية مع الشخصية اللي بيحبها</div>
+    </div>
+    <div class="cat s3">
+      <div class="ic" style="background:#DDF2EC">
+        <svg width="40" height="40" viewBox="0 0 46 46">
+          <path d="M12 10h7a4 4 0 0 1 8 0h7v7a4 4 0 0 1 0 8v7h-7a4 4 0 0 0-8 0h-7v-7a4 4 0 0 0 0-8z" fill="#12897A"/>
+        </svg>
+      </div>
+      <div class="nm">ألعاب ذكاء</div>
+    </div>
+    <div class="cat s3">
+      <div class="ic" style="background:#E8F1FB">
+        <svg width="40" height="40" viewBox="0 0 46 46">
+          <rect x="6" y="7" width="19" height="32" rx="6" fill="#FFFFFF" stroke="#2E7BC4" stroke-width="2.4"/>
+          <rect x="27" y="7" width="13" height="32" rx="6" fill="#2E7BC4"/>
+          <text x="15.5" y="31" text-anchor="middle" font-family="BalooAr" font-size="23" font-weight="700" fill="#2E7BC4">أ</text>
+          <text x="33.5" y="31" text-anchor="middle" font-family="BalooAr" font-size="23" font-weight="700" fill="#FFFFFF">3</text>
+        </svg>
+      </div>
+      <div class="nm">الحروف والأرقام</div>
+    </div>
+  </div>
+
+  <div class="sechead" style="margin-top:12px">
+    <h2>منتجات مختارة<span></span></h2>
+    <div class="meta">8 منتجات معروضة</div>
+  </div>
+
+  <div class="cards">
+
+    <!-- 1: detective -->
+    <div class="card">
+      <div class="art">
+        <svg viewBox="0 0 378 252">
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#DDF2EC"/><stop offset="1" stop-color="#C9E9E0"/></linearGradient></defs>
+          <rect width="378" height="252" fill="url(#g2)"/>
+          <circle cx="44" cy="212" r="34" fill="#fff" opacity=".38"/>
+          <circle cx="340" cy="52" r="26" fill="#fff" opacity=".4"/>
+          <g transform="translate(63,0)">
+            <g transform="rotate(-6 118 126)">
+              <rect x="46" y="46" width="128" height="160" rx="12" fill="#fff" stroke="#D8E7E2" stroke-width="3"/>
+              <rect x="66" y="80" width="88" height="8" rx="4" fill="#E6EFEC"/>
+              <rect x="66" y="102" width="70" height="8" rx="4" fill="#E6EFEC"/>
+              <rect x="66" y="124" width="82" height="8" rx="4" fill="#E6EFEC"/>
+              <rect x="66" y="146" width="60" height="8" rx="4" fill="#E6EFEC"/>
+            </g>
+            <g fill="#7FC4B2">
+              <ellipse cx="196" cy="88" rx="9" ry="12" transform="rotate(20 196 88)"/>
+              <ellipse cx="212" cy="118" rx="9" ry="12" transform="rotate(-15 212 118)"/>
+              <ellipse cx="196" cy="148" rx="9" ry="12" transform="rotate(20 196 148)"/>
+            </g>
+            <circle cx="122" cy="128" r="52" fill="#FFFFFF" opacity=".55" stroke="#17A08A" stroke-width="11"/>
+            <path d="M160 166l32 32" stroke="#0E7F6D" stroke-width="16" stroke-linecap="round"/>
+            <text x="122" y="148" text-anchor="middle" font-family="BalooAr" font-weight="700" font-size="58" fill="#F2705A">؟</text>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="cat-tag" style="background:#FFE7DD;color:#C8452A">المحقق الصغير</span>
+        <h3>المحقق الصغير</h3>
+        <p>قصة ألغاز الطفل يحلها واحدة واحدة، لحد ما يكتشف الفاعل بنفسه</p>
+        <div class="row">
+          <div class="price">90 <small>ج.م</small></div>
+          <div class="btn">اطلبه</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2: personalized coloring book, real pages -->
+    <div class="card">
+      <div class="art">
+        <div class="shots">
+          <img class="pg1" src="13-img1.png" alt="صفحة من الكراسة">
+          <img class="pg2" src="18-img2.png" alt="صفحة من الكراسة">
+          <img class="cv" src="24-img3.webp" alt="غلاف الكراسة">
+        </div>
+      </div>
+      <div class="body">
+        <span class="cat-tag" style="background:#FFF1D2;color:#B87A0C">تلوين</span>
+        <h3>كراسة تلوين بحكاية وصورة طفلك</h3>
+        <p>حكاية فيها صورة طفلك، تطبعها وتلونها معاه في البيت</p>
+        <div class="row">
+          <div class="price">120 <small>ج.م</small></div>
+          <div class="btn">اطلبه</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3: coloring book with cartoon character -->
+    <div class="card">
+      <div class="art">
+        <div class="shots">
+          <img class="pg1" src="20-img4.png" alt="صفحة من الكراسة">
+          <img class="pg2" src="21-img5.png" alt="صفحة من الكراسة">
+          <img class="cv" src="23-img6.webp" alt="غلاف الكراسة">
+        </div>
+      </div>
+      <div class="body">
+        <span class="cat-tag" style="background:#FFF1D2;color:#B87A0C">تلوين</span>
+        <h3>كراسة تلوين بحكاية مع الشخصية اللي بيحبها</h3>
+        <p>اختار الشخصية اللي طفلك بيحبها، ونحطها جنبه في الكراسة</p>
+        <div class="row">
+          <div class="price">150 <small>ج.م</small></div>
+          <div class="btn">اطلبه</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4: brain games -->
+    <div class="card">
+      <div class="art">
+        <svg viewBox="0 0 378 252">
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#EAE5FB"/><stop offset="1" stop-color="#DCD4F7"/></linearGradient></defs>
+          <rect width="378" height="252" fill="url(#g3)"/>
+          <circle cx="40" cy="44" r="30" fill="#fff" opacity=".4"/>
+          <circle cx="348" cy="216" r="34" fill="#fff" opacity=".32"/>
+          <g transform="translate(63,0)">
+            <g transform="rotate(-12 96 106)">
+              <path d="M56 62h26a15 15 0 0 1 30 0h24v26a15 15 0 0 1 0 30v26h-26a15 15 0 0 0-30 0H56v-26a15 15 0 0 0 0-30z" fill="#7C6BE0"/>
+              <circle cx="82" cy="88" r="8" fill="#fff" opacity=".3"/>
+            </g>
+            <g transform="rotate(12 186 176)">
+              <rect x="146" y="136" width="82" height="82" rx="18" fill="#fff" stroke="#D9D2F3" stroke-width="3"/>
+              <circle cx="168" cy="158" r="7" fill="#17A08A"/>
+              <circle cx="204" cy="158" r="7" fill="#17A08A"/>
+              <circle cx="186" cy="178" r="7" fill="#17A08A"/>
+              <circle cx="168" cy="198" r="7" fill="#17A08A"/>
+              <circle cx="204" cy="198" r="7" fill="#17A08A"/>
+            </g>
+            <path d="M188 40l9 20 22 3-16 16 4 22-19-11-19 11 4-22-16-16 22-3z" fill="#FFC24B"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <span class="cat-tag" style="background:#EAE5FB;color:#5F4CCB">ألعاب ذكاء</span>
+        <h3>ألعاب ذكاء وألغاز</h3>
+        <p>ألعاب ومسائل بتنشط دماغ طفلك وتسليه من غير شاشة</p>
+        <div class="row">
+          <div class="price">75 <small>ج.م</small></div>
+          <div class="btn">اطلبه</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sechead sec2" style="margin-top:90px">
+    <h2>الحروف والأرقام<span></span></h2>
+    <div class="meta">4 كتب</div>
+  </div>
+
+  <div class="mini">
+    <div class="mcard">
+      <div class="mart" style="background:linear-gradient(135deg,#E8F1FB,#D3E5FA)"><span style="font-family:'BalooAr',sans-serif;font-size:44px;font-weight:800;color:#2E7BC4">أ ب</span></div>
+      <div class="mbody">
+        <h4>حروف عربي</h4>
+        <div class="mrow"><div class="price" style="font-size:30px">80 <small>ج.م</small></div><div class="mbtn">اطلبه</div></div>
+      </div>
+    </div>
+    <div class="mcard">
+      <div class="mart" style="background:linear-gradient(135deg,#DDF2EC,#C8EADF)"><span dir="ltr" style="font-family:'BalooAr',sans-serif;font-size:44px;font-weight:800;color:#12897A">A B</span></div>
+      <div class="mbody">
+        <h4>حروف إنجليزي</h4>
+        <div class="mrow"><div class="price" style="font-size:30px">80 <small>ج.م</small></div><div class="mbtn">اطلبه</div></div>
+      </div>
+    </div>
+    <div class="mcard">
+      <div class="mart" style="background:linear-gradient(135deg,#FFF1D2,#FFE3AE)"><span dir="ltr" style="font-family:'BalooAr',sans-serif;font-size:44px;font-weight:800;color:#B87A0C"><span style="display:inline-block">١</span> <span style="display:inline-block">٢</span> <span style="display:inline-block">٣</span></span></div>
+      <div class="mbody">
+        <h4>أرقام عربي</h4>
+        <div class="mrow"><div class="price" style="font-size:30px">70 <small>ج.م</small></div><div class="mbtn">اطلبه</div></div>
+      </div>
+    </div>
+    <div class="mcard">
+      <div class="mart" style="background:linear-gradient(135deg,#EAE5FB,#DAD2F7)"><span dir="ltr" style="font-family:'BalooAr',sans-serif;font-size:44px;font-weight:800;color:#5F4CCB">1 2 3</span></div>
+      <div class="mbody">
+        <h4>أرقام إنجليزي</h4>
+        <div class="mrow"><div class="price" style="font-size:30px">70 <small>ج.م</small></div><div class="mbtn">اطلبه</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap --></div><!-- /shift -->
+<div class="bar">
+  <div class="wa">
+    <svg width="50" height="50" viewBox="0 0 24 24" fill="#fff">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span>اطلب على واتساب</span>
+  </div>
+  <div class="note">الدفع فودافون كاش، والملف بيوصلك على واتساب</div>
+</div>
+</div><!-- /sheet -->
+
+
+</body>
+</html>
